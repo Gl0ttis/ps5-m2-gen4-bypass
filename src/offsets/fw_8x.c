@@ -15,6 +15,8 @@ const struct fw_entry fw_8_00 = {
     .wait_tval        = 0x62C021,
     .helper_jz_disp   = 0x3E,
     .helper_jnz_disp  = 0x1F,
+    .smd_close      = 0x93620,
+    .smd_accessor   = 0xC50,
 };
 
 const struct fw_entry fw_8_20 = {
@@ -26,6 +28,8 @@ const struct fw_entry fw_8_20 = {
     .wait_entry       = 0x62DAD7,
     .wait_cleanup     = 0x62DB5C,
     .jz_disp          = 0xCB,
+    .smd_close      = 0x94880,
+    .smd_accessor   = 0xC50,
 };
 
 const struct fw_entry fw_8_40 = {
@@ -37,6 +41,8 @@ const struct fw_entry fw_8_40 = {
     .wait_entry       = 0x62DAD7,
     .wait_cleanup     = 0x62DB5C,
     .jz_disp          = 0xCB,
+    .smd_close      = 0x94880,
+    .smd_accessor   = 0xC50,
 };
 
 const struct fw_entry fw_8_60 = {
@@ -48,4 +54,6 @@ const struct fw_entry fw_8_60 = {
     .wait_entry       = 0x62D967,
     .wait_cleanup     = 0x62D9EC,
     .jz_disp          = 0xCB,
+    .smd_close      = 0x94880,
+    .smd_accessor   = 0xC50,
 };

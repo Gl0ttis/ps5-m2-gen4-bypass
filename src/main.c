@@ -21,7 +21,6 @@
 #define SC_ENTRY_OFF  0x80ULL
 
 #define SMD_MODULE   "Sce.Vsh.ShellUI.SystemModalDialog.dll.sprx"
-#define SMD_ACCESSOR 0xC50
 
 
 static int find_proc_pid(const char *name, pid_t *out)
@@ -457,7 +456,7 @@ static int bypass_m2_storage_wait(pid_t pid, intptr_t base,
 }
 
 
-static int dismiss_dialog(pid_t pid, uint64_t smd_close)
+static int dismiss_dialog(pid_t pid, uint64_t smd_close, uint64_t smd_accessor)
 {
     uint32_t handle = 0;
 
@@ -507,7 +506,7 @@ static int dismiss_dialog(pid_t pid, uint64_t smd_close)
     long manager = pt_call(pid,
                            trap,
                            &saved,
-                           module + SMD_ACCESSOR,
+                           module + (intptr_t)smd_accessor,
                            0,
                            0,
                            0,
@@ -608,7 +607,7 @@ int main(void)
 
         printf("Found SceShellUI pid=%d\n", (int)pid);
 
-        rc = dismiss_dialog(pid, fw->smd_close);
+        rc = dismiss_dialog(pid, fw->smd_close, fw->smd_accessor);
         if (rc) {
             printf("Dialog close failed (%d)\n", rc);
             return 1;
