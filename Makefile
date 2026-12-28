@@ -31,7 +31,7 @@ $(ELF): $(SRCS)
 	$(CC) $(CFLAGS) -o $@ $(SRCS) $(LDADD)
 
 clean:
-	rm -rf $(OUT_DIR)
+	rm $(ELF)
 
 test: $(ELF)
 	$(PS5_DEPLOY) -h $(PS5_HOST) -p $(PS5_PORT) $^
