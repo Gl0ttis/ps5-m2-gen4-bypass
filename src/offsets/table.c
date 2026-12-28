@@ -3,12 +3,26 @@
 #include <string.h>
 #include <ps5/kernel.h>
 
-#define SC_SIG_LEN 16
-
-static const uint8_t expected_sig[SC_SIG_LEN] = {
+const uint8_t SIG_DDD[SC_SIG_LEN] = {
     '[', 'D', 'D', 'D', ']', ' ', 'T', 'h',
     'e', ' ', 'D', 'D', 'D', ' ', 's', 'h'
 };
+
+/* 4.x */
+extern const struct fw_entry fw_4_03;
+extern const struct fw_entry fw_4_50;
+extern const struct fw_entry fw_4_51;
+
+/* 5.x */
+extern const struct fw_entry fw_5_00;
+extern const struct fw_entry fw_5_02;
+extern const struct fw_entry fw_5_10;
+extern const struct fw_entry fw_5_50;
+
+/* 6.x */
+extern const struct fw_entry fw_6_00;
+extern const struct fw_entry fw_6_02;
+extern const struct fw_entry fw_6_50;
 
 /* 7.x */
 extern const struct fw_entry fw_7_00;
@@ -59,6 +73,9 @@ extern const struct fw_entry fw_13_42;
 extern const struct fw_entry fw_13_60;
 
 const struct fw_entry * const fw_entries[] = {
+    &fw_4_03,  &fw_4_50,  &fw_4_51,
+    &fw_5_00,  &fw_5_02,  &fw_5_10,  &fw_5_50,
+    &fw_6_00,  &fw_6_02,  &fw_6_50,
     &fw_7_00,  &fw_7_01,  &fw_7_20,  &fw_7_40,  &fw_7_60,  &fw_7_61,
     &fw_8_00,  &fw_8_20,  &fw_8_40,  &fw_8_60,
     &fw_9_00,  &fw_9_20,  &fw_9_40,  &fw_9_60,
@@ -80,7 +97,7 @@ detect_firmware(pid_t pid, uintptr_t mb)
         if (kernel_proc_copyout(pid, (intptr_t)(mb + fw->sig_va),
                                 sig, sizeof(sig)) != 0)
             continue;
-        if (memcmp(sig, expected_sig, SC_SIG_LEN) == 0)
+        if (memcmp(sig, fw->sig, SC_SIG_LEN) == 0)
             return fw;
     }
     return NULL;

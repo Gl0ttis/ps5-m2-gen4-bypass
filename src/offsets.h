@@ -5,8 +5,11 @@
 #include <stdint.h>
 #include <sys/types.h>
 
+#define SC_SIG_LEN 16
+
 struct fw_entry {
     const char *version;
+    const uint8_t *sig;
     uint64_t sig_va;
 
     /* .bss flags */
@@ -36,6 +39,8 @@ struct fw_entry {
     uint64_t smd_close;
     uint64_t smd_accessor;
 };
+
+extern const uint8_t SIG_DDD[SC_SIG_LEN];
 
 extern const struct fw_entry * const fw_entries[];
 extern const size_t fw_entries_count;

@@ -208,6 +208,12 @@ static int clear_m2_test_flags(pid_t pid, intptr_t base,
     };
 
     for (size_t i = 0; i < 2; i++) {
+        if (offsets[i] == 0) {
+            printf("%s: skipped (offset not available for this firmware)\n",
+                   labels[i]);
+            continue;
+        }
+
         intptr_t addr = base + (intptr_t)offsets[i];
         uint8_t before = kernel_proc_getchar(pid, addr);
 

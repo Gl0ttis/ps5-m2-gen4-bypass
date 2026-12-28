@@ -2,6 +2,7 @@
 
 const struct fw_entry fw_13_00 = {
     .version          = "13.00",
+    .sig            = SIG_DDD,
     .sig_va           = 0x1D58BFE,
     .m2_absent        = 0x20E8105,
     .m2_conn_err      = 0x20E810F,
@@ -22,6 +23,7 @@ const struct fw_entry fw_13_00 = {
 
 const struct fw_entry fw_13_20 = {
     .version          = "13.20",
+    .sig            = SIG_DDD,
     .sig_va           = 0x1D61847,
     .m2_absent        = 0x20F4105,
     .m2_conn_err      = 0x20F410F,
@@ -42,6 +44,7 @@ const struct fw_entry fw_13_20 = {
 
 const struct fw_entry fw_13_40 = {
     .version          = "13.40",
+    .sig            = SIG_DDD,
     .sig_va           = 0x1D618A4,
     .m2_absent        = 0x20F4105,
     .m2_conn_err      = 0x20F410F,
@@ -62,6 +65,7 @@ const struct fw_entry fw_13_40 = {
 
 const struct fw_entry fw_13_42 = {
     .version          = "13.42",
+    .sig            = SIG_DDD,
     .sig_va           = 0x1D619BA,
     .m2_absent        = 0x20F4105,
     .m2_conn_err      = 0x20F410F,
@@ -82,6 +86,7 @@ const struct fw_entry fw_13_42 = {
 
 const struct fw_entry fw_13_60 = {
     .version          = "13.60",
+    .sig            = SIG_DDD,
     .sig_va           = 0x1D61930,
     .m2_absent        = 0x20F4105,
     .m2_conn_err      = 0x20F410F,

@@ -11,6 +11,9 @@ ELF := gen4-bypasser.elf
 
 SRCS := src/main.c \
        src/offsets/table.c \
+       src/offsets/fw_4x.c \
+       src/offsets/fw_5x.c \
+       src/offsets/fw_6x.c \
        src/offsets/fw_7x.c \
        src/offsets/fw_8x.c \
        src/offsets/fw_9x.c \
