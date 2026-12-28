@@ -12,10 +12,6 @@ struct fw_entry {
     const uint8_t *sig;
     uint64_t sig_va;
 
-    /* .bss flags */
-    uint64_t m2_absent;
-    uint64_t m2_conn_err;
-
     /* M2GetAvailability return patch (MOV EAX,EBX -> XOR EAX,EAX) */
     uint64_t avail_ret;
 

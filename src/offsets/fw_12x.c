@@ -2,10 +2,8 @@
 
 const struct fw_entry fw_12_00 = {
     .version          = "12.00",
-    .sig            = SIG_DDD,
+    .sig              = SIG_DDD,
     .sig_va           = 0x1C56C52,
-    .m2_absent        = 0x1FD8035,
-    .m2_conn_err      = 0x1FD803F,
     .avail_ret        = 0x3B29FD,
     .wait_entry       = 0x701A7F,
     .wait_cleanup     = 0x701BD5,
@@ -17,16 +15,14 @@ const struct fw_entry fw_12_00 = {
     .wait_tval        = 0x7009E6,
     .helper_jz_disp   = 0x51,
     .helper_jnz_disp  = 0x1B,
-    .smd_close      = 0x93FD0,
-    .smd_accessor   = 0xC50,
+    .smd_close        = 0x93FD0,
+    .smd_accessor     = 0xC50,
 };
 
 const struct fw_entry fw_12_02 = {
     .version          = "12.02",
-    .sig            = SIG_DDD,
+    .sig              = SIG_DDD,
     .sig_va           = 0x1C56FF4,
-    .m2_absent        = 0x1FD8035,
-    .m2_conn_err      = 0x1FD803F,
     .avail_ret        = 0x3B29FD,
     .wait_entry       = 0x701A7F,
     .wait_cleanup     = 0x701BD5,
@@ -38,16 +34,14 @@ const struct fw_entry fw_12_02 = {
     .wait_tval        = 0x7009E6,
     .helper_jz_disp   = 0x51,
     .helper_jnz_disp  = 0x1B,
-    .smd_close      = 0x93FD0,
-    .smd_accessor   = 0xC50,
+    .smd_close        = 0x93FD0,
+    .smd_accessor     = 0xC50,
 };
 
 const struct fw_entry fw_12_20 = {
     .version          = "12.20",
-    .sig            = SIG_DDD,
+    .sig              = SIG_DDD,
     .sig_va           = 0x1C56D9E,
-    .m2_absent        = 0x1FD8035,
-    .m2_conn_err      = 0x1FD803F,
     .avail_ret        = 0x3B29FD,
     .wait_entry       = 0x70272F,
     .wait_cleanup     = 0x702885,
@@ -59,16 +53,14 @@ const struct fw_entry fw_12_20 = {
     .wait_tval        = 0x701696,
     .helper_jz_disp   = 0x51,
     .helper_jnz_disp  = 0x1B,
-    .smd_close      = 0x93FD0,
-    .smd_accessor   = 0xC50,
+    .smd_close        = 0x93FD0,
+    .smd_accessor     = 0xC50,
 };
 
 const struct fw_entry fw_12_40 = {
     .version          = "12.40",
-    .sig            = SIG_DDD,
+    .sig              = SIG_DDD,
     .sig_va           = 0x1C56EE7,
-    .m2_absent        = 0x1FD8035,
-    .m2_conn_err      = 0x1FD803F,
     .avail_ret        = 0x3B29FD,
     .wait_entry       = 0x70272F,
     .wait_cleanup     = 0x702885,
@@ -80,16 +72,14 @@ const struct fw_entry fw_12_40 = {
     .wait_tval        = 0x701696,
     .helper_jz_disp   = 0x51,
     .helper_jnz_disp  = 0x1B,
-    .smd_close      = 0x93FD0,
-    .smd_accessor   = 0xC50,
+    .smd_close        = 0x93FD0,
+    .smd_accessor     = 0xC50,
 };
 
 const struct fw_entry fw_12_60 = {
     .version          = "12.60",
-    .sig            = SIG_DDD,
+    .sig              = SIG_DDD,
     .sig_va           = 0x1C5FF95,
-    .m2_absent        = 0x1FE0075,
-    .m2_conn_err      = 0x1FE007F,
     .avail_ret        = 0x3B30ED,
     .wait_entry       = 0x70397F,
     .wait_cleanup     = 0x703AD5,
@@ -101,16 +91,14 @@ const struct fw_entry fw_12_60 = {
     .wait_tval        = 0x7028E6,
     .helper_jz_disp   = 0x51,
     .helper_jnz_disp  = 0x1B,
-    .smd_close      = 0x93FD0,
-    .smd_accessor   = 0xC50,
+    .smd_close        = 0x93FD0,
+    .smd_accessor     = 0xC50,
 };
 
 const struct fw_entry fw_12_70 = {
     .version          = "12.70",
-    .sig            = SIG_DDD,
+    .sig              = SIG_DDD,
     .sig_va           = 0x1C5FEA1,
-    .m2_absent        = 0x1FE0075,
-    .m2_conn_err      = 0x1FE007F,
     .avail_ret        = 0x3B30ED,
     .wait_entry       = 0x70397F,
     .wait_cleanup     = 0x703AD5,
@@ -122,6 +110,6 @@ const struct fw_entry fw_12_70 = {
     .wait_tval        = 0x7028E6,
     .helper_jz_disp   = 0x51,
     .helper_jnz_disp  = 0x1B,
-    .smd_close      = 0x93FD0,
-    .smd_accessor   = 0xC50,
+    .smd_close        = 0x93FD0,
+    .smd_accessor     = 0xC50,
 };

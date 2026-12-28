@@ -22,7 +22,6 @@
 
 #define SMD_MODULE   "Sce.Vsh.ShellUI.SystemModalDialog.dll.sprx"
 
-
 static int find_proc_pid(const char *name, pid_t *out)
 {
     int mib[4] = { CTL_KERN, KERN_PROC, KERN_PROC_PROC, 0 };
@@ -194,53 +193,6 @@ static long pt_call(pid_t pid,
 }
 
 
-static int clear_m2_test_flags(pid_t pid, intptr_t base,
-                               const struct fw_entry *fw)
-{
-    const uintptr_t offsets[] = {
-        fw->m2_absent,
-        fw->m2_conn_err
-    };
-
-    const char *labels[] = {
-        "M.2 absent test",
-        "M.2 connection-error test"
-    };
-
-    for (size_t i = 0; i < 2; i++) {
-        if (offsets[i] == 0) {
-            printf("%s: skipped (offset not available for this firmware)\n",
-                   labels[i]);
-            continue;
-        }
-
-        intptr_t addr = base + (intptr_t)offsets[i];
-        uint8_t before = kernel_proc_getchar(pid, addr);
-
-        if (kernel_proc_setchar(pid, addr, 0) != 0) {
-            printf("%s clear failed at 0x%lx\n",
-                   labels[i],
-                   (unsigned long)addr);
-            return -2;
-        }
-
-        uint8_t after = kernel_proc_getchar(pid, addr);
-
-        printf("%s: 0x%02x -> 0x%02x at 0x%lx\n",
-               labels[i],
-               before,
-               after,
-               (unsigned long)addr);
-
-        if (after != 0) {
-            return -3;
-        }
-    }
-
-    return 0;
-}
-
-
 static int force_m2_not_connected(pid_t pid, intptr_t base,
                                   const struct fw_entry *fw)
 {
@@ -338,26 +290,31 @@ static int bypass_m2_storage_wait(pid_t pid, intptr_t base,
         fw->wait_entry, entry_original, entry_patch,
         sizeof(entry_original), { 0 }, 0
     };
+
     if (fw->wait_loop) {
         patches[npatches++] = (struct patch){
             fw->wait_loop, loop_original, loop_patch,
             sizeof(loop_original), { 0 }, 0
         };
     }
+    
     if (fw->wait_helper) {
         patches[npatches++] = (struct patch){
             fw->wait_helper, helper_entry_original, helper_entry_patch,
             sizeof(helper_entry_original), { 0 }, 0
         };
+
         patches[npatches++] = (struct patch){
             fw->wait_result, helper_result_original, helper_result_patch,
             sizeof(helper_result_original), { 0 }, 0
         };
+        
         patches[npatches++] = (struct patch){
             fw->wait_timo, helper_timeout_branch_original,
             helper_timeout_branch_patch,
             sizeof(helper_timeout_branch_original), { 0 }, 0
         };
+        
         patches[npatches++] = (struct patch){
             fw->wait_tval, helper_timeout_value_original,
             helper_timeout_value_patch,
@@ -369,8 +326,7 @@ static int bypass_m2_storage_wait(pid_t pid, intptr_t base,
         intptr_t addr = base + (intptr_t)patches[p].rva;
 
         for (size_t i = 0; i < patches[p].length; i++) {
-            patches[p].current[i] =
-                (uint8_t)kernel_proc_getchar(pid, addr + (intptr_t)i);
+            patches[p].current[i] = (uint8_t)kernel_proc_getchar(pid, addr + (intptr_t)i);
         }
 
         patches[p].done =
@@ -586,13 +542,7 @@ int main(void)
     }
     printf("firmware %s detected\n\n", fw->version);
 
-    int rc = clear_m2_test_flags(shellcore_pid, mb, fw);
-    if (rc != 0) {
-        printf("Could not clear M.2 test flags (%d)\n", rc);
-        return 1;
-    }
-
-    rc = force_m2_not_connected(shellcore_pid, mb, fw);
+    int rc = force_m2_not_connected(shellcore_pid, mb, fw);
     if (rc != 0) {
         printf("Could not force M.2 availability to NOT_CONNECTED (%d)\n", rc);
         return 1;

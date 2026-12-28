@@ -94,6 +94,7 @@ detect_firmware(pid_t pid, uintptr_t mb)
         const struct fw_entry *fw = fw_entries[i];
         uint8_t sig[SC_SIG_LEN];
         memset(sig, 0, sizeof(sig));
+
         if (kernel_proc_copyout(pid, (intptr_t)(mb + fw->sig_va),
                                 sig, sizeof(sig)) != 0)
             continue;
