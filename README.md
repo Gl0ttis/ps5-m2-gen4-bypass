@@ -5,6 +5,12 @@ Allows you to bypass the M.2 Gen 4 drive requirement on jailbroken PS5 consoles.
 >[!IMPORTANT]
 >Currently, this payload only allows the NVMe drive to be accessed from Linux. Support for the stock PS5 OS [is an early work in progress](https://twitter.com/possiblyazure/status/2137356396438159646) and not yet in this repo.
 
+## Firmware 4.00 - 4.53
+
+It is worth noting that firmwares between 4.00 and 4.53 have a "bug" (more of an oversight) that allow you to use Gen 3 M.2 drives without jailbreaking. It consists on writing the first few MBs of an already formatted Gen 4 drive to an incompatible one. See [Bringus Studios' video](https://www.youtube.com/watch?v=Uds315QBUnE) or see [this wiki](https://wiki.ps5-linux.eu/getting-started/drives/#m2-ssds) for more information on how to do this.
+
+This works because on those firmwares the console only checks the device's capabilities only when a reformat is requested from System Settings *or* when the drive is unformatted. Writing the first few MBs makes the console think the drive is already formatted, thus skipping the M.2 capability check. This bug was patched on firmware 5.00.
+
 ## AI disclosure
 
 As I have no prior experience on patching stuff like this, most of the payload code is AI generated. All I did was look up all the M.2 related functions that needed to be patched on IDA and told a LLM to do it for me.
