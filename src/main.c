@@ -203,19 +203,27 @@ static int bypass_capability_check(pid_t pid, intptr_t base,
 
     intptr_t addr = base + (intptr_t)fw->cap_check;
 
-    /* original: 41 83 FC 04 0F 84 xx xx xx xx  (CMP R12D,4; JZ rel32)
-     * patch:    E9 xx xx xx xx 90 90 90 90 90  (JMP rel32; NOP*5)
-     * the JMP takes the same target the JZ did, so the linkType check
-     * is bypassed unconditionally — Gen3 drives are accepted.           */
+    /* Two encodings exist across firmware versions:
+     *   8.x+: 41 83 FC 04 0F 84 xx xx xx xx  (CMP R12D,4; JZ — 10 bytes)
+     *   5.x-7.x: 83 FB 04 0F 84 xx xx xx xx  (CMP EBX,4; JZ — 9 bytes)
+     * Patch replaces the entire sequence with JMP + NOPs so the linkType
+     * check is bypassed unconditionally — Gen3 drives are accepted.      */
 
-    static const uint8_t cmp_prefix[4] = { 0x41, 0x83, 0xFC, 0x04 };
+    static const uint8_t cmp_r12d[4] = { 0x41, 0x83, 0xFC, 0x04 };
+    static const uint8_t cmp_ebx[3]  = { 0x83, 0xFB, 0x04 };
 
     uint8_t current[10];
     for (size_t i = 0; i < sizeof(current); i++)
         current[i] = (uint8_t)kernel_proc_getchar(pid, addr + (intptr_t)i);
 
-    if (memcmp(current, cmp_prefix, sizeof(cmp_prefix)) != 0 ||
-        current[4] != 0x0F || current[5] != 0x84) {
+    size_t cmp_len;
+    if (memcmp(current, cmp_r12d, sizeof(cmp_r12d)) == 0 &&
+        current[4] == 0x0F && current[5] == 0x84) {
+        cmp_len = 4;
+    } else if (memcmp(current, cmp_ebx, sizeof(cmp_ebx)) == 0 &&
+               current[3] == 0x0F && current[4] == 0x84) {
+        cmp_len = 3;
+    } else {
         printf("capability check: unexpected bytes at 0x%lx: "
                "%02x %02x %02x %02x %02x %02x\n",
                (unsigned long)addr,
@@ -224,23 +232,22 @@ static int bypass_capability_check(pid_t pid, intptr_t base,
         return -2;
     }
 
-    /* compute JMP displacement: original JZ is 6 bytes starting at addr+4,
-     * new JMP is 5 bytes starting at addr, so adjust accordingly */
+    size_t seq_len = cmp_len + 6;   /* CMP + JZ near */
     int32_t jz_disp;
-    memcpy(&jz_disp, &current[6], 4);
-    uintptr_t jz_target = (fw->cap_check + 4 + 6) + (uintptr_t)jz_disp;
+    memcpy(&jz_disp, &current[cmp_len + 2], 4);
+    uintptr_t jz_target = (fw->cap_check + cmp_len + 6) + (uintptr_t)jz_disp;
     int32_t jmp_disp = (int32_t)(jz_target - (fw->cap_check + 5));
 
-    uint8_t patch[10] = {
-        0xE9,
-        (uint8_t)(jmp_disp),
-        (uint8_t)(jmp_disp >> 8),
-        (uint8_t)(jmp_disp >> 16),
-        (uint8_t)(jmp_disp >> 24),
-        0x90, 0x90, 0x90, 0x90, 0x90
-    };
+    uint8_t patch[10];
+    patch[0] = 0xE9;
+    patch[1] = (uint8_t)(jmp_disp);
+    patch[2] = (uint8_t)(jmp_disp >> 8);
+    patch[3] = (uint8_t)(jmp_disp >> 16);
+    patch[4] = (uint8_t)(jmp_disp >> 24);
+    for (size_t i = 5; i < seq_len; i++)
+        patch[i] = 0x90;
 
-    for (size_t i = 0; i < sizeof(patch); i++) {
+    for (size_t i = 0; i < seq_len; i++) {
         if (kernel_proc_setchar(pid, addr + (intptr_t)i, patch[i]) != 0) {
             printf("capability check patch failed at byte %zu\n", i);
             return -3;
@@ -248,10 +255,10 @@ static int bypass_capability_check(pid_t pid, intptr_t base,
     }
 
     uint8_t verify[10];
-    for (size_t i = 0; i < sizeof(verify); i++)
+    for (size_t i = 0; i < seq_len; i++)
         verify[i] = (uint8_t)kernel_proc_getchar(pid, addr + (intptr_t)i);
 
-    if (memcmp(verify, patch, sizeof(patch)) != 0) {
+    if (memcmp(verify, patch, seq_len) != 0) {
         puts("capability check patch verify failed");
         return -4;
     }

@@ -17,6 +17,7 @@ const struct fw_entry fw_13_00 = {
     .wait_tval        = 0x74A726,
     .helper_jz_disp   = 0x51,
     .helper_jnz_disp  = 0x1B,
+    .cap_check        = 0x3eac6c,
     .smd_close        = 0x93E90,
     .smd_accessor     = 0xC50,
 };
@@ -38,6 +39,7 @@ const struct fw_entry fw_13_20 = {
     .wait_tval        = 0x74EF76,
     .helper_jz_disp   = 0x51,
     .helper_jnz_disp  = 0x1B,
+    .cap_check        = 0x3eb4ac,
     .smd_close        = 0x93E90,
     .smd_accessor     = 0xC50,
 };
@@ -59,6 +61,7 @@ const struct fw_entry fw_13_40 = {
     .wait_tval        = 0x74F106,
     .helper_jz_disp   = 0x51,
     .helper_jnz_disp  = 0x1B,
+    .cap_check        = 0x3eb62c,
     .smd_close        = 0x93E90,
     .smd_accessor     = 0xC50,
 };
@@ -80,6 +83,7 @@ const struct fw_entry fw_13_42 = {
     .wait_tval        = 0x74F106,
     .helper_jz_disp   = 0x51,
     .helper_jnz_disp  = 0x1B,
+    .cap_check        = 0x3eb62c,
     .smd_close        = 0x93E90,
     .smd_accessor     = 0xC50,
 };
@@ -101,6 +105,7 @@ const struct fw_entry fw_13_60 = {
     .wait_tval        = 0x74FCB6,
     .helper_jz_disp   = 0x51,
     .helper_jnz_disp  = 0x1B,
+    .cap_check        = 0x3EC1CC,
     .smd_close        = 0x94240,
     .smd_accessor     = 0xC50,
 };
