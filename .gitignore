@@ -2,3 +2,5 @@
 !resources/wobkot-elfldr.elf
 *.py
 *.log
+.DS_Store
+._*
