@@ -193,6 +193,75 @@ static long pt_call(pid_t pid,
 }
 
 
+static int bypass_capability_check(pid_t pid, intptr_t base,
+                                   const struct fw_entry *fw)
+{
+    if (fw->cap_check == 0) {
+        puts("capability check patch: skipped (offset not available for this firmware)");
+        return 0;
+    }
+
+    intptr_t addr = base + (intptr_t)fw->cap_check;
+
+    /* original: 41 83 FC 04 0F 84 xx xx xx xx  (CMP R12D,4; JZ rel32)
+     * patch:    E9 xx xx xx xx 90 90 90 90 90  (JMP rel32; NOP*5)
+     * the JMP takes the same target the JZ did, so the linkType check
+     * is bypassed unconditionally — Gen3 drives are accepted.           */
+
+    static const uint8_t cmp_prefix[4] = { 0x41, 0x83, 0xFC, 0x04 };
+
+    uint8_t current[10];
+    for (size_t i = 0; i < sizeof(current); i++)
+        current[i] = (uint8_t)kernel_proc_getchar(pid, addr + (intptr_t)i);
+
+    if (memcmp(current, cmp_prefix, sizeof(cmp_prefix)) != 0 ||
+        current[4] != 0x0F || current[5] != 0x84) {
+        printf("capability check: unexpected bytes at 0x%lx: "
+               "%02x %02x %02x %02x %02x %02x\n",
+               (unsigned long)addr,
+               current[0], current[1], current[2], current[3],
+               current[4], current[5]);
+        return -2;
+    }
+
+    /* compute JMP displacement: original JZ is 6 bytes starting at addr+4,
+     * new JMP is 5 bytes starting at addr, so adjust accordingly */
+    int32_t jz_disp;
+    memcpy(&jz_disp, &current[6], 4);
+    uintptr_t jz_target = (fw->cap_check + 4 + 6) + (uintptr_t)jz_disp;
+    int32_t jmp_disp = (int32_t)(jz_target - (fw->cap_check + 5));
+
+    uint8_t patch[10] = {
+        0xE9,
+        (uint8_t)(jmp_disp),
+        (uint8_t)(jmp_disp >> 8),
+        (uint8_t)(jmp_disp >> 16),
+        (uint8_t)(jmp_disp >> 24),
+        0x90, 0x90, 0x90, 0x90, 0x90
+    };
+
+    for (size_t i = 0; i < sizeof(patch); i++) {
+        if (kernel_proc_setchar(pid, addr + (intptr_t)i, patch[i]) != 0) {
+            printf("capability check patch failed at byte %zu\n", i);
+            return -3;
+        }
+    }
+
+    uint8_t verify[10];
+    for (size_t i = 0; i < sizeof(verify); i++)
+        verify[i] = (uint8_t)kernel_proc_getchar(pid, addr + (intptr_t)i);
+
+    if (memcmp(verify, patch, sizeof(patch)) != 0) {
+        puts("capability check patch verify failed");
+        return -4;
+    }
+
+    printf("M.2 capability check bypassed at 0x%lx (Gen3 linkType accepted)\n",
+           (unsigned long)addr);
+    return 0;
+}
+
+
 static int force_m2_not_connected(pid_t pid, intptr_t base,
                                   const struct fw_entry *fw)
 {
@@ -542,7 +611,13 @@ int main(void)
     }
     printf("firmware %s detected\n\n", fw->version);
 
-    int rc = force_m2_not_connected(shellcore_pid, mb, fw);
+    int rc = bypass_capability_check(shellcore_pid, mb, fw);
+    if (rc != 0) {
+        printf("Could not bypass M.2 capability check (%d)\n", rc);
+        return 1;
+    }
+
+    rc = force_m2_not_connected(shellcore_pid, mb, fw);
     if (rc != 0) {
         printf("Could not force M.2 availability to NOT_CONNECTED (%d)\n", rc);
         return 1;

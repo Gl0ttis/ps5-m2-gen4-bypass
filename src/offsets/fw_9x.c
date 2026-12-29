@@ -50,6 +50,7 @@ const struct fw_entry fw_9_40 = {
     .wait_tval        = 0x6680B6,
     .helper_jz_disp   = 0x51,
     .helper_jnz_disp  = 0x1B,
+    .cap_check        = 0x3835B4,
     .smd_close        = 0x94FE0,
     .smd_accessor     = 0xC50,
 };

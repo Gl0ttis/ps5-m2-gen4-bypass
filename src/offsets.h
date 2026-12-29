@@ -31,6 +31,10 @@ struct fw_entry {
     uint8_t  helper_jz_disp;   /* 0x3E on 8.x, 0x51 on 9.x+ */
     uint8_t  helper_jnz_disp;  /* 0x1F on 8.x, 0x1B on 9.x+ */
 
+    /* checkFormattedDeviceCapability linkType check bypass
+     * RVA of the CMP R12D,4; JZ (10-byte sequence) that rejects Gen3 M.2 */
+    uint64_t cap_check;
+
     /* DialogManager offsets in SystemModalDialog module */
     uint64_t smd_close;
     uint64_t smd_accessor;
