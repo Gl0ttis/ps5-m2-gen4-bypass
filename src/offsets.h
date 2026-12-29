@@ -22,7 +22,8 @@ struct fw_entry {
 
     /* WaitForM2StorageMounted loop patch */
     uint64_t wait_loop;
-    uint8_t  loop_jnz_disp;    /* displacement of the JNZ at wait_loop (0x4E on 11.x+, 0x39 on 9.40) */
+    uint8_t  loop_jnz_disp;    /* displacement of the JNZ at wait_loop */
+    uint8_t  loop_jmp_disp;    /* displacement for the JMP patch (0x06 on 8.x+, 0x05 on 7.x) */
 
     /* WaitForM2StorageMounted helper patches */
     uint64_t wait_helper;

@@ -325,7 +325,7 @@ static int bypass_m2_storage_wait(pid_t pid, intptr_t base,
     };
 
     uint8_t loop_original[2] = { 0x75, fw->loop_jnz_disp };
-    static const uint8_t loop_patch[]    = { 0xEB, 0x06 };
+    uint8_t loop_patch[2]   = { 0xEB, fw->loop_jmp_disp };
 
     uint8_t helper_entry_original[6] = {
         0x85, 0xF6, 0x74, fw->helper_jz_disp, 0x55, 0x48

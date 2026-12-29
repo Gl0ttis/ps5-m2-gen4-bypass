@@ -8,6 +8,9 @@ const struct fw_entry fw_7_00 = {
     .wait_entry     = 0x6018C6,
     .wait_cleanup   = 0x601947,
     .jz_disp        = 0xC5,
+    .wait_loop        = 0x6019fd,
+    .loop_jnz_disp    = 0x38,
+    .loop_jmp_disp    = 0x5,
     .smd_close      = 0x38B0,
     .smd_accessor   = 0x7E430,
 };
@@ -20,6 +23,9 @@ const struct fw_entry fw_7_01 = {
     .wait_entry     = 0x6018C6,
     .wait_cleanup   = 0x601947,
     .jz_disp        = 0xC5,
+    .wait_loop        = 0x6019fd,
+    .loop_jnz_disp    = 0x38,
+    .loop_jmp_disp    = 0x5,
     .smd_close      = 0x38B0,
     .smd_accessor   = 0x7E430,
 };
@@ -32,6 +38,9 @@ const struct fw_entry fw_7_20 = {
     .wait_entry     = 0x6018E6,
     .wait_cleanup   = 0x601967,
     .jz_disp        = 0xC5,
+    .wait_loop        = 0x601a1d,
+    .loop_jnz_disp    = 0x38,
+    .loop_jmp_disp    = 0x5,
     .smd_close      = 0x38B0,
     .smd_accessor   = 0x7E430,
 };
@@ -44,6 +53,9 @@ const struct fw_entry fw_7_40 = {
     .wait_entry     = 0x6063D6,
     .wait_cleanup   = 0x606457,
     .jz_disp        = 0xC5,
+    .wait_loop        = 0x60650d,
+    .loop_jnz_disp    = 0x38,
+    .loop_jmp_disp    = 0x5,
     .smd_close      = 0x7E730,
     .smd_accessor   = 0xC50,
 };
@@ -56,6 +68,9 @@ const struct fw_entry fw_7_60 = {
     .wait_entry     = 0x6063D6,
     .wait_cleanup   = 0x606457,
     .jz_disp        = 0xC5,
+    .wait_loop        = 0x60650d,
+    .loop_jnz_disp    = 0x38,
+    .loop_jmp_disp    = 0x5,
     .smd_close      = 0x7E730,
     .smd_accessor   = 0xC50,
 };
@@ -68,6 +83,9 @@ const struct fw_entry fw_7_61 = {
     .wait_entry     = 0x6063D6,
     .wait_cleanup   = 0x606457,
     .jz_disp        = 0xC5,
+    .wait_loop        = 0x60650d,
+    .loop_jnz_disp    = 0x38,
+    .loop_jmp_disp    = 0x5,
     .smd_close      = 0x7E730,
     .smd_accessor   = 0xC50,
 };
