@@ -8,22 +8,12 @@ else
 endif
 
 ELF := gen4-bypasser.elf
-
+INCLUDES := -Iinclude
 SRCS := src/main.c \
-       src/offsets/table.c \
-       src/offsets/fw_4x.c \
-       src/offsets/fw_5x.c \
-       src/offsets/fw_6x.c \
-       src/offsets/fw_7x.c \
-       src/offsets/fw_8x.c \
-       src/offsets/fw_9x.c \
-       src/offsets/fw_10x.c \
-       src/offsets/fw_11x.c \
-       src/offsets/fw_12x.c \
-       src/offsets/fw_13x.c
+        src/utils.c
 
-CFLAGS := -Wall -Werror -g
-LDADD := -L $(HOMEBREW)/lib
+CFLAGS := -Wall -Werror -g $(INCLUDES)
+LDADD := -L $(HOMEBREW)/lib -lSceRegMgr
 
 all: $(ELF)
 
