@@ -13,7 +13,7 @@ const struct fw_entry fw_6_00 = {
     .wait_entry     = 0x54D6A6,
     .wait_cleanup   = 0x54D727,
     .jz_disp        = 0xC5,
-    .cap_check        = 0x326435,
+    .cap_check      = 0x3263C5,
     .smd_close      = 0x3960,
     .smd_accessor   = 0x7CC20,
 };
@@ -31,7 +31,7 @@ const struct fw_entry fw_6_02 = {
     .wait_entry     = 0x54D6A6,
     .wait_cleanup   = 0x54D727,
     .jz_disp        = 0xC5,
-    .cap_check        = 0x326435,
+    .cap_check      = 0x3263C5,
     .smd_close      = 0x3960,
     .smd_accessor   = 0x7CC20,
 };
